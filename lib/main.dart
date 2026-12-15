@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:omni_core_ui/omni_core_ui.dart' show OmniOta;
+import 'package:omni_core_ui/omni_core_ui.dart'
+    show OmniOta, useSqliteCoreStorage;
 import 'omni_bug_report.dart';
 import 'omni_consent_gate.dart';
 import 'omni_fit.dart';
@@ -15,7 +16,12 @@ import 'omni_nearby.dart'; // "Find people nearby?" prompt + BLE / Wi-Fi Aware s
 /// - Pure local state binding, 1-node pre-launch display, zero mock data.
 /// ============================================================================
 
-void main() => runApp(const OmniverseSuperappMaster());
+void main() {
+  // Omni-Core-UI v0.3.0: storage is no longer implicit — point omni_core at
+  // the same SQLite identity/event log the old package used.
+  useSqliteCoreStorage();
+  runApp(const OmniverseSuperappMaster());
+}
 
 class OmniverseSuperappMaster extends StatelessWidget {
   const OmniverseSuperappMaster({super.key});
